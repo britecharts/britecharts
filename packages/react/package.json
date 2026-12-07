@@ -37,7 +37,7 @@
   "devDependencies": {
     "@babel/cli": "catalog:",
     "@babel/core": "catalog:",
-    "@babel/parser": "8.0.7",
+    "@babel/parser": "8.1.5",
     "@babel/preset-react": "catalog:",
     "@babel/preset-typescript": "catalog:",
     "@storybook/addon-a11y": "catalog:",
@@ -46,7 +46,7 @@
     "@storybook/react-vite": "catalog:",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "chromatic": "catalog:",
     "eslint": "catalog:",

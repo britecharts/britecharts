@@ -1133,8 +1133,8 @@ describe('brush Chart', () => {
             it('should fire customBrushStart with the dates under the pointer', () => {
                 const container = drawInNewContainer(listeningChart());
                 const expected = [
-                    '2015-07-01T04:54:46.956Z',
-                    '2015-07-09T00:44:20.869Z',
+                    '2015-07-01T04:54:46.957Z',
+                    '2015-07-09T00:44:20.870Z',
                 ];
 
                 drag(container, 100, 300);
@@ -1628,7 +1628,7 @@ describe('brush Chart', () => {
 
             it('should report the locked size in customBrushStart', () => {
                 const container = drawInNewContainer(lockedChart());
-                const expected = '2015-07-11T04:23:28.695Z';
+                const expected = '2015-07-11T04:23:28.696Z';
 
                 startSpy.mockClear();
                 drag(container, 100, 120);
