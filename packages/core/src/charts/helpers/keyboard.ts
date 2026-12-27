@@ -165,10 +165,15 @@ const handleKeydown = function (this: SVGSVGElement, event: KeyboardEvent) {
 
     // The arrows would scroll the page otherwise
     event.preventDefault();
-    state.index = Math.min(
-        Math.max(step(state, stops.length), 0),
-        stops.length - 1
-    );
+    const next = step(state, stops.length);
+
+    // A step past the grid edge should not jump to a different column.
+    if (next >= 0 && next < stops.length) {
+        state.index = next;
+    } else if (state.index >= stops.length) {
+        // The chart may have been redrawn with fewer stops.
+        state.index = stops.length - 1;
+    }
     activate(this, state, stops[state.index]);
 };
 

@@ -118,6 +118,34 @@ describe('keyboard navigation helper', () => {
         ]);
     });
 
+    it('should stay in the same column at the top and bottom of a grid', () => {
+        enable({ rowLength: 2 });
+        press('ArrowRight');
+        press('ArrowRight');
+        press('ArrowUp');
+        press('ArrowDown');
+        press('ArrowLeft');
+        press('ArrowDown');
+
+        expect(events.filter((e) => e.startsWith('mousemove'))).toEqual([
+            'mousemove mark-0',
+            'mousemove mark-1',
+            'mousemove mark-1',
+            'mousemove mark-3',
+            'mousemove mark-2',
+            'mousemove mark-2',
+        ]);
+    });
+
+    it('should use the last remaining stop if the active row disappears', () => {
+        enable({ rowLength: 2 });
+        press('End');
+        marks = marks.slice(0, 2);
+        press('ArrowDown');
+
+        expect(events.at(-1)).toBe('mousemove mark-1');
+    });
+
     it('should let go on Escape and on blur', () => {
         enable();
         press('ArrowRight');
